@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.agentic-bridge/
+
+.ruff_cache/
+/logs/
+/.env*
+*.sqlite*
+*.db
+*.log
+/dist/

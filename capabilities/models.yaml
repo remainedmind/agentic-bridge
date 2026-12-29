@@ -1,0 +1,111 @@
+# Curated guidance. Native inputs describe the model API, never a chat's permissions.
+# The cheap_delegation rating describes suitability for low-cost delegation.
+assessed: "2026-12-14"
+assessment_source: Example ratings for customization
+sources:
+  astra: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+  terra: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+  luna: https://developers.openai.com/api/docs/models/gpt-6-luna
+  claude: https://platform.claude.com/docs/en/models/overview
+  gemini: https://aistudio.google.com/docs/models
+models:
+  gpt-6.3-astra:
+    harness: codex
+    provider: openai
+    aliases: [GPT-6.3 Astra, Astra 6.3]
+    inputs: [text, image, audio]
+    strengths: [Complex implementation, bug reproduction, feasibility tests, visual design]
+    limits: Audio is an API input. Inspecting video requires a separate tool.
+    ratings: {coding: excellent, 3d_work: excellent, cheap_delegation: poor}
+    source: astra
+  gpt-6.2-sol:
+    harness: codex
+    provider: openai
+    aliases: [GPT-6.2 Sol, Sol 6.2]
+    inputs: [text, image]
+    strengths: [Coding, test design, visual review]
+    limits: Check rendered geometry in a 3D tool.
+    ratings: {coding: excellent, 3d_work: very_good, cheap_delegation: moderate}
+    source: sol
+  gpt-6.1-terra:
+    harness: codex
+    provider: openai
+    aliases: [GPT-6.1 Terra, Terra 6.1]
+    inputs: [text, image]
+    strengths: [Scoped implementation, bug fixes, code inspection]
+    limits: Use independent checks for complex changes.
+    ratings: {coding: good, 3d_work: good, cheap_delegation: good}
+    source: terra
+  gpt-6-luna:
+    harness: codex
+    provider: openai
+    aliases: [GPT-6 Luna, Luna 6]
+    inputs: [text, image]
+    strengths: [Field extraction, classification, repetitive transformations]
+    limits: Prefer work with an explicit schema and easy validation.
+    ratings: {coding: basic, 3d_work: limited, cheap_delegation: excellent}
+    source: luna
+  claude-fable-5-2:
+    harness: claude
+    provider: anthropic
+    aliases: [Claude Fable 5.2, Fable 5.2]
+    inputs: [text, image]
+    strengths: [Difficult reasoning, long investigations, revisiting failed approaches]
+    limits: Check plan access and usage limits before proposing a launch.
+    ratings: {coding: excellent, 3d_work: excellent, cheap_delegation: poor}
+    source: claude
+  claude-opus-5-5:
+    harness: claude
+    provider: anthropic
+    aliases: [Claude Opus 5.5, Opus 5.5]
+    inputs: [text, image]
+    strengths: [Architecture review, unstated requirements, independent diagnosis, critical code review]
+    limits: Ask for an independent assessment before sharing a proposed solution.
+    ratings: {coding: excellent, 3d_work: very_good, cheap_delegation: poor}
+    source: claude
+  claude-sonnet-5-5:
+    harness: claude
+    provider: anthropic
+    aliases: [Claude Sonnet 5.5, Sonnet 5.5]
+    inputs: [text, image]
+    strengths: [Implementation, code review, document analysis]
+    limits: Verify tool access for tasks requiring visual or runtime evidence.
+    ratings: {coding: excellent, 3d_work: good, cheap_delegation: moderate}
+    source: claude
+  claude-haiku-5-5:
+    harness: claude
+    provider: anthropic
+    aliases: [Claude Haiku 5.5, Haiku 5.5]
+    inputs: [text, image]
+    strengths: [Summarization, request classification, document checks]
+    limits: Favor small questions with easily checked answers.
+    ratings: {coding: basic, 3d_work: limited, cheap_delegation: excellent}
+    source: claude
+  gemini-4-carbon:
+    harness: agy
+    provider: google
+    aliases: [Gemini 4 Carbon, Gemini 4 Carbon (High), Carbon 4]
+    inputs: [text, image, audio, video]
+    strengths: [Complex 3D scenes, gameplay recordings, animation timing, sound review]
+    limits: Check whether this conversation can open the actual recording.
+    ratings: {coding: excellent, 3d_work: excellent, cheap_delegation: poor}
+    source: gemini
+  gemini-4-neon:
+    harness: agy
+    provider: google
+    aliases: [Gemini 4 Neon, Neon 4]
+    inputs: [text, image, audio, video]
+    strengths: [Multimodal review, coding, interface design]
+    limits: Confirm media access and the target environment.
+    ratings: {coding: excellent, 3d_work: very_good, cheap_delegation: moderate}
+    source: gemini
+  gemini-4-hydrogen:
+    harness: agy
+    provider: google
+    aliases: [Gemini 4 Hydrogen, Hydrogen 4]
+    inputs: [text, image, audio, video]
+    strengths: [Screening many recordings, flagging clips, locating audiovisual events]
+    limits: Verify selected segments before drawing conclusions.
+    ratings: {coding: very_good, 3d_work: good, cheap_delegation: good}
+    source: gemini
